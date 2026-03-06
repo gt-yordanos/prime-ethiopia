@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getPaymentStatus } from '../services/api';
+import { getPaymentStatus } from '../../services/api';
 import './PaymentDetails.css';
 
 function PaymentDetails({ paymentId }) {

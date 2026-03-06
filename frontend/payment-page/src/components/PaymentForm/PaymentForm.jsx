@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { processPayment } from '../services/api';
+import { processPayment } from '../../services/api';
 import './PaymentForm.css';
 
 function PaymentForm({ paymentId, paymentStatus, onPaymentProcessed }) {

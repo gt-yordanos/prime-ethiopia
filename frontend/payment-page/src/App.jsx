@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import PaymentDetails from './components/PaymentDetails';
-import PaymentForm from './components/PaymentForm';
+import PaymentDetails from './components/PaymentDetails/PaymentDetails';
+import PaymentForm from './components/PaymentForm/PaymentForm';
 import './App.css';
 
 function App() {
