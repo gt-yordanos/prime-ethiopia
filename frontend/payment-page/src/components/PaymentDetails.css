@@ -1,0 +1,93 @@
+.payment-details {
+  margin-bottom: 2rem;
+}
+
+.details-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: left;
+}
+
+.details-card h2 {
+  margin-bottom: 1.5rem;
+  color: #646cff;
+  font-size: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #333;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #888;
+}
+
+.detail-value {
+  color: #fff;
+  font-weight: 500;
+}
+
+.detail-value.amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #646cff;
+}
+
+.status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: #ffa50033;
+  color: #ffa500;
+}
+
+.status-success {
+  background: #00ff0033;
+  color: #00ff00;
+}
+
+.status-failed {
+  background: #ff000033;
+  color: #ff0000;
+}
+
+.loading {
+  padding: 2rem;
+  text-align: center;
+  color: #888;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ff000033;
+  border: 1px solid #ff0000;
+  border-radius: 8px;
+  color: #ff0000;
+}
+
+.error-message svg {
+  flex-shrink: 0;
+}
+
+.error-message p {
+  margin: 0;
+}
