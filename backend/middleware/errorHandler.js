@@ -22,10 +22,10 @@ const errorHandler = (err, req, res, next) => {
   // Sequelize unique constraint errors
   if (err.name === 'SequelizeUniqueConstraintError') {
     return res.status(400).json({
-      error: 'Duplicate entry',
+      error: 'Resource already exists',
       details: err.errors.map(e => ({
         field: e.path,
-        message: `${e.path} must be unique`
+        message: `This ${e.path} is already in use`
       }))
     });
   }
@@ -44,9 +44,9 @@ const errorHandler = (err, req, res, next) => {
   // Sequelize database connection errors
   if (err.name === 'SequelizeConnectionError' || err.name === 'SequelizeConnectionRefusedError') {
     return res.status(500).json({
-      error: 'Database connection error',
+      error: 'Service temporarily unavailable',
       details: [{
-        message: 'Unable to connect to database'
+        message: 'Unable to process request at this time. Please try again later'
       }]
     });
   }
@@ -68,10 +68,9 @@ const errorHandler = (err, req, res, next) => {
   }
 
   // Default server error
-  // Don't expose sensitive system information in production
   const errorMessage = process.env.NODE_ENV === 'production' 
-    ? 'Internal server error' 
-    : err.message || 'Internal server error';
+    ? 'An unexpected error occurred' 
+    : err.message || 'An unexpected error occurred';
 
   res.status(err.status || err.statusCode || 500).json({
     error: errorMessage,
