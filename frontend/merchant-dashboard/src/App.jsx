@@ -1,35 +1,58 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import PaymentForm from './components/PaymentForm';
+import PaymentList from './components/PaymentList';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [merchantId, setMerchantId] = useState('');
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+  const handlePaymentCreated = () => {
+    // Trigger refresh of payment list
+    setRefreshTrigger((prev) => prev + 1);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app">
+      <header className="app-header">
+        <h1>Merchant Dashboard</h1>
+        <p>Mini Payment Request System</p>
+      </header>
+
+      <main className="app-main">
+        <div className="merchant-id-section">
+          <label htmlFor="merchantIdInput">
+            <strong>Merchant ID:</strong>
+          </label>
+          <input
+            type="number"
+            id="merchantIdInput"
+            value={merchantId}
+            onChange={(e) => setMerchantId(e.target.value)}
+            placeholder="Enter your merchant ID"
+            min="1"
+          />
+        </div>
+
+        <div className="dashboard-container">
+          <div className="dashboard-section">
+            <PaymentForm onPaymentCreated={handlePaymentCreated} />
+          </div>
+
+          <div className="dashboard-section">
+            <PaymentList 
+              merchantId={merchantId} 
+              refreshTrigger={refreshTrigger}
+            />
+          </div>
+        </div>
+      </main>
+
+      <footer className="app-footer">
+        <p>Ethiopian Payment System Demo</p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+export default App;
