@@ -6,50 +6,79 @@ import './App.css';
 function App() {
   const [merchantId, setMerchantId] = useState('');
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handlePaymentCreated = () => {
-    // Trigger refresh of payment list
     setRefreshTrigger((prev) => prev + 1);
+    setIsModalOpen(false);
   };
 
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Merchant Dashboard</h1>
-        <p>Mini Payment Request System</p>
+        <div className="header-content">
+          <div>
+            <h1>Payment Dashboard</h1>
+            <p>Manage your payment requests</p>
+          </div>
+        </div>
       </header>
 
       <main className="app-main">
-        <div className="merchant-id-section">
-          <label htmlFor="merchantIdInput">
-            <strong>Merchant ID:</strong>
-          </label>
-          <input
-            type="number"
-            id="merchantIdInput"
-            value={merchantId}
-            onChange={(e) => setMerchantId(e.target.value)}
-            placeholder="Enter your merchant ID"
-            min="1"
-          />
-        </div>
-
-        <div className="dashboard-container">
-          <div className="dashboard-section">
-            <PaymentForm onPaymentCreated={handlePaymentCreated} />
-          </div>
-
-          <div className="dashboard-section">
-            <PaymentList 
-              merchantId={merchantId} 
-              refreshTrigger={refreshTrigger}
+        <div className="toolbar">
+          <div className="search-section">
+            <label htmlFor="merchantIdInput">Merchant ID</label>
+            <input
+              type="number"
+              id="merchantIdInput"
+              value={merchantId}
+              onChange={(e) => setMerchantId(e.target.value)}
+              placeholder="Enter merchant ID to view payments"
+              min="1"
             />
           </div>
+          <button 
+            className="btn-create"
+            onClick={() => setIsModalOpen(true)}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+            Create Payment
+          </button>
+        </div>
+
+        <div className="content-section">
+          <PaymentList 
+            merchantId={merchantId} 
+            refreshTrigger={refreshTrigger}
+          />
         </div>
       </main>
 
+      {isModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Create Payment Request</h2>
+              <button 
+                className="modal-close"
+                onClick={() => setIsModalOpen(false)}
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div className="modal-body">
+              <PaymentForm onPaymentCreated={handlePaymentCreated} />
+            </div>
+          </div>
+        </div>
+      )}
+
       <footer className="app-footer">
-        <p>Ethiopian Payment System Demo</p>
+        <p>Ethiopian Payment System</p>
       </footer>
     </div>
   );
