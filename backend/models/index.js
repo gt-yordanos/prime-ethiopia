@@ -26,6 +26,19 @@ Object.keys(db).forEach(modelName => {
   }
 });
 
+// Define associations between models
+if (db.Payment && db.Merchant) {
+  db.Payment.belongsTo(db.Merchant, {
+    foreignKey: 'merchantId',
+    as: 'merchant'
+  });
+
+  db.Merchant.hasMany(db.Payment, {
+    foreignKey: 'merchantId',
+    as: 'payments'
+  });
+}
+
 db.sequelize = sequelize;
 db.Sequelize = require('sequelize');
 
