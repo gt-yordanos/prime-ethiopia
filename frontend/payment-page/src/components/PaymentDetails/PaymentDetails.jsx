@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { getPaymentStatus } from '../../services/api';
 import './PaymentDetails.css';
 
-function PaymentDetails({ paymentId }) {
+function PaymentDetails({ paymentId, onStatusUpdate }) {
   const [payment, setPayment] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -20,6 +20,11 @@ function PaymentDetails({ paymentId }) {
         setError(null);
         const data = await getPaymentStatus(paymentId);
         setPayment(data);
+        
+        // Notify parent of the payment status
+        if (onStatusUpdate) {
+          onStatusUpdate(data.status);
+        }
       } catch (err) {
         if (err.response?.status === 404) {
           setError('Payment not found');
@@ -32,7 +37,7 @@ function PaymentDetails({ paymentId }) {
     };
 
     fetchPaymentDetails();
-  }, [paymentId]);
+  }, [paymentId, onStatusUpdate]);
 
   if (loading) {
     return (

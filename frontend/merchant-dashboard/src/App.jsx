@@ -78,7 +78,7 @@ function App() {
       )}
 
       <footer className="app-footer">
-        <p>Ethiopian Payment System</p>
+        <p>&copy; {new Date().getFullYear()} Ethiopian Payment System. All rights reserved.</p>
       </footer>
     </div>
   );
