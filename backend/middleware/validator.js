@@ -1,8 +1,5 @@
 const { body, param, validationResult } = require('express-validator');
 
-/**
- * Middleware to check validation results and return errors
- */
 const validate = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -17,10 +14,6 @@ const validate = (req, res, next) => {
   next();
 };
 
-/**
- * Validation rules for merchant registration
- * Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 1.2, 1.3
- */
 const merchantValidation = [
   body('name')
     .notEmpty()
@@ -33,10 +26,6 @@ const merchantValidation = [
   validate
 ];
 
-/**
- * Validation rules for payment request creation
- * Requirements: 10.2, 10.3, 10.4, 10.5, 2.3, 2.4, 2.5
- */
 const paymentValidation = [
   body('merchantId')
     .isInt({ min: 1 })
@@ -67,10 +56,6 @@ const paymentValidation = [
   validate
 ];
 
-/**
- * Validation rules for payment processing
- * Requirements: 10.1, 10.4, 10.5, 4.3, 4.4
- */
 const processPaymentValidation = [
   param('id')
     .isInt({ min: 1 })
