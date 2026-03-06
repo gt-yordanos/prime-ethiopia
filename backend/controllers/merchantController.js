@@ -30,9 +30,9 @@ exports.getMerchantPayments = async (req, res, next) => {
     const merchant = await Merchant.findByPk(merchantId, {
       include: [{
         model: Payment,
-        as: 'payments',
-        order: [['createdAt', 'DESC']]
-      }]
+        as: 'payments'
+      }],
+      order: [[{ model: Payment, as: 'payments' }, 'createdAt', 'DESC']]
     });
     
     if (!merchant) {
