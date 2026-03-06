@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: payment_system_db
+    env_file:
+      - .env.production
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - payment_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: payment_system_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.production
+    environment:
+      DB_HOST: postgres  # Override for Docker network
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - payment_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  payment_network:
+    driver: bridge
